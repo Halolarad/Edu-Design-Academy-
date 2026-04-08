@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "A student testimonial or certificate",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Student name" },
+        "role": { "type": "string", "description": "Student role or title" },
+        "content": { "type": "string", "description": "Testimonial content" },
+        "image": { "type": "string", "description": "URL to student photo or certificate" },
+        "rating": { "type": "number", "description": "Rating out of 5" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["name", "content", "image"]
+    },
+    "PortfolioItem": {
+      "title": "Portfolio Item",
+      "description": "A project or work done by a student",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Project title" },
+        "description": { "type": "string", "description": "Project description" },
+        "image": { "type": "string", "description": "URL to project image" },
+        "category": { "type": "string", "description": "Project category" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["title", "description", "image"]
+    },
+    "User": {
+      "title": "User",
+      "description": "System user with roles",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/testimonials/{testimonialId}": {
+      "schema": "Testimonial",
+      "description": "Collection of student testimonials"
+    },
+    "/portfolio/{portfolioId}": {
+      "schema": "PortfolioItem",
+      "description": "Collection of student portfolio items"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and roles"
+    }
+  }
+}
